@@ -9,7 +9,8 @@ const CART_STORAGE_KEY = "vite-libere-cart";
 const links = [
   { to: "/", label: "Home" },
   { to: "/catalogue", label: "I nostri vini" },
-  { to: "/adopt", label: "Adotta una vigna" },
+  { to: "/adopt", label: "Adotta un filare" },
+  { to: "/experiences", label: "Esperienze in vigna" },
   { to: "/about", label: "Chi siamo" },
   { to: "/contacts", label: "Contatti" },
 ];

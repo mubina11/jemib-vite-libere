@@ -29,6 +29,7 @@ export default function Footer() {
           <nav aria-label="Navigazione footer">
             <Link to="/catalogue">I nostri vini</Link>
             <Link to="/adopt">Adotta una vigna</Link>
+            <Link to="/experiences">Esperienze in vigna</Link>
             <Link to="/about">Chi siamo</Link>
             <Link to="/contacts">Contatti</Link>
           </nav>

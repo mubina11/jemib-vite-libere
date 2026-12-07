@@ -6,6 +6,7 @@ import AdoptVineyard from "./pages/AdoptVineyard.jsx";
 import About from "./pages/About.jsx";
 import Contacts from "./pages/Contacts.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import Experiences from "./pages/Experiences";
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="catalogue" element={<Catalogue />} />
         <Route path="adopt" element={<AdoptVineyard />} />
+        <Route path="experiences" element={<Experiences />} />
         <Route path="about" element={<About />} />
         <Route path="contacts" element={<Contacts />} />
         <Route path="*" element={<NotFound />} />

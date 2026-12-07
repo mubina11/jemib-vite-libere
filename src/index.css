@@ -436,3 +436,144 @@ html {
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+
+/* ---------- Experiences page ---------- */
+
+.experiences-page h1 {
+  width: fit-content;
+  border-bottom: 2px solid var(--must);
+  padding-bottom: 1rem;
+}
+
+.experiences-intro {
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+/* Experience cards */
+
+.experiences-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.experience-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.experience-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--sage);
+}
+
+.experience-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem;
+}
+
+.experience-content h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.experience-content p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 0 0 1rem;
+}
+
+.experience-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--stone);
+}
+
+.experience-availability {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.experience-price {
+  color: var(--must);
+  font-size: 0.95rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.experiences-price-note {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 1rem;
+}
+
+/* Additional services */
+
+.experiences-services {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--sage);
+  border-radius: 12px;
+  padding: 1.5rem 1rem;
+  margin-top: 2.5rem;
+}
+
+.experience-service {
+  padding: 0.5rem 1rem;
+}
+
+.experience-service + .experience-service {
+  border-left: 1px solid var(--must);
+}
+
+.experience-service h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.experience-service p {
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+/* Responsive experiences page */
+
+@media (max-width: 900px) {
+  .experiences-grid,
+  .experiences-services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .experiences-services {
+    row-gap: 1.5rem;
+  }
+
+  .experience-service:nth-child(odd) {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .experiences-grid,
+  .experiences-services {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-service + .experience-service {
+    border-left: 0;
+  }
+}
