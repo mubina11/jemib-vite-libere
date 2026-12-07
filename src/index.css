@@ -577,3 +577,108 @@ html {
     border-left: 0;
   }
 }
+
+/* ---------- Contacts page ---------- */
+
+.contacts-page h1 {
+    width: fit-content;
+    border-bottom: 2px solid var(--must);
+    padding-bottom: 1rem;
+}
+
+.contacts-intro {
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.contacts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.contacts-info {
+    background: var(--cream);
+    padding: 2rem;
+    border-radius: 12px;
+}
+
+.contacts-info h2,
+.contacts-form h2 {
+    color: var(--must);
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.contact-detail {
+    margin-bottom: 1.5rem;
+}
+
+.contact-detail h3,
+.contacts-social h3 {
+    color: var(--must);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+.contact-detail p,
+.contacts-social p {
+    font-size: 0.9rem;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.contacts-social {
+    border-top: 1px solid var(--stone);
+    padding-top: 1.5rem;
+    margin-top: 2rem;
+}
+
+.contacts-form .form {
+    width: 100%;
+    max-width: none;
+}
+
+.contacts-form input,
+.contacts-form textarea {
+    width: 100%;
+    border-radius: 6px;
+}
+
+.contacts-form .btn {
+    width: 100%;
+}
+
+.contacts-slogan {
+    background: var(--sage);
+    color: var(--must);
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    text-align: center;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+    .contacts-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .contacts-info {
+        padding: 1.5rem;
+    }
+
+    .contacts-slogan {
+        font-size: 1.3rem;
+    }
+}
+
+.contacts-page .catalogue-intro-image {
+    object-position: 100%;
+}

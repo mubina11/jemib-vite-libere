@@ -30,22 +30,22 @@ const people = [
 
 export default function About() {
   return (
-    <div className="cream-page">
-      <div
-        className="team-banner"
-        role="img"
-        aria-label="Il gruppo di Vite Libere nel vigneto al tramonto"
-        style={{ backgroundImage: `url(${TEAM_IMAGE})` }}
-      />
+    <div className="about-page">
+      <div className="page">
 
-      <div className="wrap">
-        <header className="team-intro">
-          <h1 className="section-title">Chi siamo</h1>
-          <p>
-            Le persone che fanno vivere ogni giorno Vite Libere: competenze diverse, un obiettivo
-            comune.
-          </p>
-        </header>
+        {/* Page introduction */}
+        <img
+          className="catalogue-intro-image"
+          src={TEAM_IMAGE}
+          alt="Il gruppo di Vite Libere nel vigneto al tramonto"
+        />
+
+        <h1>Chi siamo</h1>
+
+        <p className="about-intro">
+          Le persone che fanno vivere ogni giorno Vite Libere:
+          competenze diverse, un obiettivo comune.
+        </p>
 
         <section className="team-network">
           <div

@@ -488,3 +488,24 @@
 .adopt-page .catalogue-intro-image {
     object-position: center;
 }
+
+/* ---------- About page introduction ---------- */
+
+.about-page {
+    background: var(--white);
+}
+
+.about-page h1 {
+    width: fit-content;
+    border-bottom: 2px solid var(--must);
+    padding-bottom: 1rem;
+}
+
+.about-page .catalogue-intro-image {
+    object-position: center;
+}
+
+.about-intro {
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
