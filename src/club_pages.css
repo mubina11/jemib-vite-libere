@@ -1,0 +1,474 @@
+/* Styles for "Adotta una vigna" and "Le persone". Imported in main.jsx after index.css. */
+
+:root {
+    --cream: #fbf3ea;
+    --mist: #e8e5d4;
+    --beige: #f3e8db;
+    --line: #d9b9ad;
+    --font-serif: Georgia, "Times New Roman", serif;
+    --swoosh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 8'%3E%3Cpath d='M2 6 Q70 0 138 6' fill='none' stroke='%236a1328' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    --swoosh-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 8'%3E%3Cpath d='M2 6 Q70 0 138 6' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.cream-page {
+    background: var(--cream);
+    padding-bottom: 4rem;
+}
+
+.wrap {
+    width: min(1000px, 100% - 2rem);
+    margin-inline: auto;
+}
+
+.block {
+    margin-top: 3rem;
+}
+
+.serif,
+.section-title {
+    font-family: var(--font-serif);
+}
+
+.section-title {
+    text-align: center;
+    font-size: clamp(1.75rem, 4vw, 2.1rem);
+    margin-bottom: 1.5rem;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 140px;
+    height: 8px;
+    margin: 0.35rem auto 0;
+    /*background: var(--swoosh) center / contain no-repeat;*/
+}
+
+.rounded-image {
+    border-radius: 14px;
+    background-color: var(--sage);
+    background-size: cover;
+    background-position: center;
+}
+
+
+/* Icon + text columns (used for "Cosa comprende" and "Le persone del progetto") */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.feature-grid.cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.feature {
+    text-align: center;
+    padding: 0.5rem 1.25rem;
+    color: var(--must);
+}
+
+.feature+.feature {
+    border-left: 1px solid var(--line);
+}
+
+.feature h3 {
+    font-size: 1.05rem;
+    margin: 0.6rem 0 0.4rem;
+}
+
+.feature p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink);
+}
+
+
+/* ---------- Adotta un filare ---------- */
+
+.adopt-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    min-height: 260px;
+    padding: 2rem max(1rem, calc((100% - 1000px) / 2));
+    background-color: #2f3a22;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+}
+
+.adopt-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.6));
+}
+
+.adopt-hero-text {
+    grid-column: 2;
+}
+
+.adopt-hero h1 {
+    color: #fff;
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+    margin-bottom: 0;
+}
+
+.adopt-hero h1::after {
+    content: "";
+    display: block;
+    width: 200px;
+    height: 8px;
+    margin: 0.3rem 0 1rem;
+    /*background: var(--swoosh-light) left center / contain no-repeat;*/
+}
+
+.adopt-hero p {
+    margin: 0;
+    max-width: 34ch;
+}
+
+.adopt-club {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    padding-top: 2rem;
+}
+
+.adopt-club-text {
+    border-right: 1px solid var(--line);
+    padding-right: 2rem;
+}
+
+.adopt-club-text h2 {
+    font-size: 1.9rem;
+}
+
+.adopt-club-text p {
+    margin: 0;
+}
+
+.adopt-price {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    background: var(--mist);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+}
+
+.adopt-price-leaf {
+    flex: none;
+    color: var(--sage);
+}
+
+.adopt-price p {
+    margin: 0;
+}
+
+.adopt-price-amount {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--must);
+}
+
+.adopt-price-note {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem !important;
+}
+
+.steps {
+    margin-top: 3rem;
+    background: var(--mist);
+    border-radius: 14px;
+    padding: 1.5rem 1.5rem 2rem;
+}
+
+.steps .section-title {
+    margin-bottom: 1rem;
+}
+
+.steps-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.step-number {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--must);
+    color: #fff;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+}
+
+.step h3 {
+    font-size: 1.05rem;
+    margin: 0 0 0.2rem;
+}
+
+.step p {
+    margin: 0;
+    font-size: 0.88rem;
+}
+
+.step-arrow {
+    flex: none;
+    color: var(--must);
+    align-self: center;
+    margin-left: auto;
+}
+
+.adopt-impact {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.adopt-impact .rounded-image {
+    aspect-ratio: 16 / 9;
+}
+
+.adopt-impact h2 {
+    font-size: 1.9rem;
+}
+
+.adopt-impact p {
+    margin: 0;
+}
+
+.faq details {
+    background: var(--beige);
+    border: 1px solid #e6d5c1;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+}
+
+.faq summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.8rem 1.1rem;
+    font-weight: 700;
+    color: var(--must);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary::after {
+    content: "";
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 2px solid var(--must);
+    border-bottom: 2px solid var(--must);
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 0.15s;
+}
+
+.faq details[open] summary::after {
+    transform: rotate(-135deg);
+}
+
+.faq details p {
+    margin: 0;
+    padding: 0 1.1rem 1rem;
+}
+
+.adopt-join {
+    scroll-margin-top: 80px;
+}
+
+.adopt-join .form {
+    margin-inline: auto;
+    background: #fff;
+    border: 1px solid #e6d5c1;
+    border-radius: 14px;
+    padding: 1.5rem;
+}
+
+
+/* ---------- Le persone ---------- */
+
+.team-banner {
+    height: clamp(220px, 32vw, 360px);
+    background-position: center 30%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-color: var(--sage);
+}
+
+.team-intro {
+    text-align: center;
+    padding: 2rem 0 1.5rem;
+}
+
+.team-intro h1 {
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    margin-bottom: 0.75rem;
+}
+
+.team-intro p {
+    margin: 0 auto;
+    max-width: 46ch;
+    font-size: 1.1rem;
+}
+
+.team-network {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    align-items: stretch;
+    background: var(--beige);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.team-network-image {
+    min-height: 200px;
+    background-color: var(--sage);
+    background-size: cover;
+    background-position: center;
+}
+
+.team-network-text {
+    margin: 1.5rem;
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--line);
+    align-self: center;
+}
+
+.team-network-text h2 {
+    font-size: 1.9rem;
+}
+
+.team-network-text p {
+    margin: 0;
+}
+
+.team-together {
+    margin-top: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    background: var(--mist);
+    border-radius: 14px;
+    padding: 1.5rem 2rem;
+    color: var(--must);
+}
+
+.team-together>svg {
+    flex: none;
+}
+
+.team-together-text {
+    border-left: 1px solid var(--line);
+    padding-left: 1.75rem;
+    color: var(--ink);
+}
+
+.team-together-text h2 {
+    font-size: 1.7rem;
+}
+
+.team-together-text p {
+    margin: 0;
+}
+
+.team-gallery {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.team-gallery .rounded-image {
+    aspect-ratio: 4 / 3;
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 760px) {
+    .adopt-hero {
+        grid-template-columns: 1fr;
+    }
+    .adopt-hero::before {
+        background: rgba(0, 0, 0, 0.5);
+    }
+    .adopt-hero-text {
+        grid-column: 1;
+    }
+    .adopt-club,
+    .adopt-impact,
+    .team-network {
+        grid-template-columns: 1fr;
+    }
+    .adopt-club-text {
+        border-right: 0;
+        padding-right: 0;
+    }
+    .steps-list {
+        flex-direction: column;
+    }
+    .step-arrow {
+        display: none;
+    }
+    .feature-grid,
+    .feature-grid.cols-3 {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 1.5rem;
+    }
+    .feature:nth-child(odd) {
+        border-left: 0;
+    }
+    .team-gallery {
+        grid-template-columns: 1fr 1fr;
+    }
+    .team-together {
+        flex-direction: column;
+        text-align: center;
+    }
+    .team-together-text {
+        border-left: 0;
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 460px) {
+    .feature-grid,
+    .feature-grid.cols-3 {
+        grid-template-columns: 1fr;
+    }
+    .feature+.feature {
+        border-left: 0;
+    }
+}

@@ -1,0 +1,124 @@
+import { useEffect, useState } from "react";
+import { NavLink, Link, Outlet, useLocation } from "react-router-dom";
+import { isSupabaseConfigured } from "../lib/supabase";
+import { CartIcon, GrapeIcon } from "./Icons.jsx";
+
+const CART_STORAGE_KEY = "vite-libere-cart";
+
+const links = [
+  { to: "/", label: "Home" },
+  { to: "/catalogue", label: "I nostri vini" },
+  { to: "/adopt", label: "Adotta una vigna" },
+  { to: "/about", label: "Chi siamo" },
+  { to: "/contacts", label: "Contatti" },
+];
+
+export default function Layout() {
+  const [open, setOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [cart, setCart] = useState(() => {
+    try { return JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]"); }
+    catch { return []; }
+  });
+  const { pathname } = useLocation();
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  useEffect(() => { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); }, [cart]);
+  useEffect(() => {
+    if (!cartOpen) return undefined;
+    const closeOnEscape = (event) => event.key === "Escape" && setCartOpen(false);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [cartOpen]);
+
+  const addToCart = (wine) => setCart((items) => {
+    const existing = items.find((item) => item.wine_id === wine.wine_id);
+    if (existing) return items.map((item) => item.wine_id === wine.wine_id
+      ? { ...item, quantity: item.quantity + 1 } : item);
+    return [...items, { wine_id: wine.wine_id, wine_name: wine.wine_name, quantity: 1 }];
+  });
+  const changeQuantity = (wineId, amount) => setCart((items) => items
+    .map((item) => item.wine_id === wineId ? { ...item, quantity: item.quantity + amount } : item)
+    .filter((item) => item.quantity > 0));
+
+  // Close the mobile menu and reset scroll on navigation.
+  useEffect(() => {
+    setOpen(false);
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return (
+    <>
+      <header className="site-header">
+        <div className="container header-inner">
+          <Link to="/" className="brand" aria-label="Vite Libere, home">
+            <GrapeIcon size={36} />
+            <span className="brand-name">Vite Libere</span>
+          </Link>
+          <button
+            className="menu-toggle"
+            aria-expanded={open}
+            aria-controls="main-nav"
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? "Chiudi" : "Menu"}
+          </button>
+          <nav id="main-nav" className={open ? "nav open" : "nav"}>
+            {links.map((l) => (
+              <NavLink key={l.to} to={l.to} end={l.to === "/"}>
+                {l.label}
+              </NavLink>
+            ))}
+          </nav>
+          <button className="cart-toggle" onClick={() => setCartOpen(true)} aria-label={`Open cart, ${cartCount} items`}>
+            <CartIcon size={22} /> <span>Cart</span><span className="cart-count" aria-live="polite">{cartCount}</span>
+          </button>
+        </div>
+      </header>
+
+      {cartOpen && (
+        <div className="cart-backdrop" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setCartOpen(false);
+        }}>
+          <aside className="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+            <div className="cart-panel-header">
+              <h2 id="cart-title">Your cart</h2>
+              <button className="cart-close" onClick={() => setCartOpen(false)} aria-label="Close cart">×</button>
+            </div>
+            {cart.length === 0 ? <p className="muted cart-empty">Your cart is empty.</p> : <>
+              <ul className="cart-items">
+                {cart.map((item) => <li className="cart-item" key={item.wine_id}>
+                  <div className="cart-item-info"><strong>{item.wine_name}</strong><span>€12.50 each</span></div>
+                  <div className="cart-quantity" aria-label={`${item.wine_name} quantity`}>
+                    <button onClick={() => changeQuantity(item.wine_id, -1)} aria-label={`Remove one ${item.wine_name}`}>−</button>
+                    <span>{item.quantity}</span>
+                    <button onClick={() => changeQuantity(item.wine_id, 1)} aria-label={`Add one ${item.wine_name}`}>+</button>
+                  </div>
+                </li>)}
+              </ul>
+              <div className="cart-total"><span>Sample total</span><strong>€{(cartCount * 12.5).toFixed(2)}</strong></div>
+              <p className="cart-note">Sample prices for preview. Checkout is not set up yet.</p>
+            </>}
+          </aside>
+        </div>
+      )}
+
+      {!isSupabaseConfigured && (
+        <div className="notice">
+          Supabase is not connected. Copy <code>.env.example</code> to <code>.env</code>, add your
+          project URL and anon key, then restart the dev server.
+        </div>
+      )}
+
+      <main>
+        <Outlet context={{ addToCart }} />
+      </main>
+
+      <footer className="site-footer">
+        <div>
+          <p>© {new Date().getFullYear()} Vite Libere</p>
+        </div>
+      </footer>
+    </>
+  );
+}
