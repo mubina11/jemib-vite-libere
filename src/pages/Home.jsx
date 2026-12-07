@@ -40,7 +40,7 @@ export default function Home() {
 
     <section className="home-intro">
       <p className="eyebrow">VITELIBERE</p>
-      <h1>La libertà non si compra, si assapora.</h1>
+      <h1>La libertà si coltiva, la felicità si gusta.</h1>
       <p>
         Vino biologico, terre restituite alla legalità e nuove prospettive di vita. Dalla Sicilia,
         coltiviamo un futuro diverso.

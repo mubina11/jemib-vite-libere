@@ -15,7 +15,7 @@ export default function Footer() {
             VITE LIBERE
          </Link>
           <p className="footer-slogan">
-            La libertà non si compra, si assapora.
+            La libertà si coltiva, la felicità si gusta.
           </p>
           <p>
             Vino biologico, legalità e inclusione sociale.
@@ -57,8 +57,7 @@ export default function Footer() {
       {/* Project promoter */}
       <div className="footer-promoter">
         <p>Un progetto promosso dalla cooperativa VinFree</p>
-        <p>Sito web realizzato da [Nome del team]</p>
-      </div>
+        <p>Sito web realizzato dal team JENIALI</p>      </div>
     </footer>
   );
 }
