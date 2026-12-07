@@ -7,9 +7,9 @@ import Footer from "./footer.jsx";
 const CART_STORAGE_KEY = "vite-libere-cart";
 
 const links = [
-  { to: "/", label: "Home" },
   { to: "/catalogue", label: "I nostri vini" },
-  { to: "/adopt", label: "Adotta una vigna" },
+  { to: "/adopt", label: "Adotta un filare" },
+  { to: "/experiences", label: "Esperienze in vigna" },
   { to: "/about", label: "Chi siamo" },
   { to: "/contacts", label: "Contatti" },
 ];
@@ -53,7 +53,11 @@ export default function Layout() {
       <header className="site-header">
         <div className="container header-inner">
           <Link to="/" className="brand" aria-label="Vite Libere, home">
-            <GrapeIcon size={36} />
+            <img
+                src="/images/logo.webp"
+                alt="Logo Vite Libere"
+                className="brand-logo"
+            />
             <span className="brand-name">Vite Libere</span>
           </Link>
           <button
