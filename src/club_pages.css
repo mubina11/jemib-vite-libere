@@ -815,3 +815,328 @@
 .tenuta-modal-body .btn {
     margin-top: 1rem;
 }
+
+/* Wine recommendation section */
+
+.wine-recommendation {
+    background: var(--cream);
+    border: 1px solid var(--stone);
+    border-radius: 12px;
+    padding: 2.5rem;
+    margin: 2.5rem 0;
+}
+
+.recommendation-intro {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.recommendation-intro h2 {
+    font-family: var(--font-heading);
+    color: var(--must);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.recommendation-intro p {
+    max-width: 65ch;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.recommendation-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.recommendation-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.recommendation-field label {
+    color: var(--must);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.recommendation-types {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.recommendation-types .chip {
+    flex: 1;
+    padding: 0.75rem;
+}
+
+.recommendation-field select {
+    width: 100%;
+    padding: 0.85rem;
+    border: 1px solid var(--stone);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.recommendation-form .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.recommendation-result {
+    border-top: 1px solid var(--stone);
+    margin-top: 2rem;
+    padding-top: 2rem;
+}
+
+.recommendation-result > h2 {
+    color: var(--must);
+    font-family: var(--font-heading);
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+}
+
+.recommendation-product {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.recommendation-product img {
+    width: 150px;
+    height: 260px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.recommendation-product-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.recommendation-product-text h3 {
+    font-family: var(--font-heading);
+    color: var(--must);
+    font-size: 1.6rem;
+    margin: 0.5rem 0;
+}
+
+.recommendation-product-text p {
+    line-height: 1.7;
+    font-size: 0.9rem;
+}
+
+.recommendation-label {
+    color: var(--must);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.recommendation-line {
+    color: var(--must);
+    font-weight: 600;
+}
+
+.recommendation-product-text .price {
+    font-size: 1.2rem;
+}
+
+.recommendation-unavailable {
+    background: var(--purple);
+    color: var(--cream);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.recommendation-unavailable h3 {
+    color: var(--cream);
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    margin: 0 0 0.75rem;
+}
+
+.recommendation-unavailable p {
+    color: var(--cream);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin: 0.5rem 0;
+}
+
+.recommendation-alternative {
+    background: var(--sage);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.recommendation-alternative .recommendation-product {
+    margin-top: 1rem;
+}
+
+.recommendation-note {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 2rem 0 0;
+}
+
+@media (max-width: 600px) {
+    .wine-recommendation {
+        padding: 1.5rem;
+    }
+
+    .recommendation-product {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .recommendation-product img {
+        width: 120px;
+        height: 200px;
+    }
+
+    .recommendation-product-text .btn {
+        width: 100%;
+    }
+}
+
+/* Extended wine recommendation questionnaire */
+
+.recommendation-question {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.recommendation-question legend {
+    color: var(--must);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.85rem;
+    padding: 0;
+}
+
+.recommendation-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.recommendation-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--stone);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.recommendation-option:hover {
+    border-color: var(--must);
+}
+
+.recommendation-option.selected {
+    background: var(--sage);
+    border-color: var(--must);
+}
+
+.recommendation-option input {
+    accent-color: var(--must);
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.recommendation-question:first-child
+.recommendation-options {
+    flex-direction: row;
+}
+
+.recommendation-question:first-child
+.recommendation-option {
+    flex: 1;
+    justify-content: center;
+}
+
+.recommendation-reasons {
+    background: var(--sage);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin: 1.5rem 0;
+}
+
+.recommendation-reasons h3,
+.recommendation-bi h3 {
+    color: var(--must);
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    margin: 0 0 0.75rem;
+}
+
+.recommendation-reasons ul {
+    padding-left: 1.2rem;
+    margin: 0;
+}
+
+.recommendation-reasons li {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin: 0.4rem 0;
+}
+
+.recommendation-bi {
+    background: var(--white);
+    border-left: 3px solid var(--must);
+    padding: 1.5rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.5rem 0;
+}
+
+.recommendation-bi p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin: 0.5rem 0;
+}
+
+.recommendation-reset {
+    display: block;
+    margin: 2rem auto 0;
+    background: transparent;
+    border: 1px solid var(--must);
+    color: var(--must);
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.recommendation-reset:hover {
+    background: var(--must);
+    color: var(--cream);
+}
+
+.recommendation-product-text .organic-dot {
+    margin-left: 8px;
+    vertical-align: middle;
+}

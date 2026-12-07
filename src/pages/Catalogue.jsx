@@ -2,6 +2,7 @@ import { useMemo, useState, useEffect } from "react";
 import { useOutletContext } from "react-router-dom";
 import { useSupabaseQuery } from "../hooks/useSupabaseQuery";
 import { isSupabaseConfigured } from "../lib/supabase";
+import WineRecommendation from "../components/WineRecommendation.jsx";
 
 // Database stores 'R' and 'W'; these are the labels shown on the page.
 const TYPE_LABELS = { R: "Rosso", W: "Bianco" };
@@ -120,7 +121,8 @@ useEffect(() => {
       </div>
 
     </div>
-
+    
+      <WineRecommendation addToCart={addToCart} />
       {/* Main filters */}
       <div className="filters" role="group" aria-label="Categorie dei vini">
         {FILTERS.map((f) => (
