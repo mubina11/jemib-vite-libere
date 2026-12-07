@@ -1,15 +1,23 @@
 :root {
+  /* Brand colors */
+  --must: #6A0F1C;
+  --red: #8C1C26;
+  --cream: #F6F2E9;
+  --sage: #A5B59F;
+  --purple: #5E366A;
+
+  /* Secondary colors */
   --ink: #2a1a20;
-  --must: #6a1328;
   --must-dark: #4d0d1c;
-  --cream: #f7efe8;
-  --sage: #a8b99c;
   --white: #ffffff;
   --stone: #e2d9d0;
   --muted: #6f6168;
+
+  /* Functional colors */
   --error: #a3262a;
   --success: #3f6b2f;
 
+  /* Typography */
   --font-body: "Montserrat", system-ui, sans-serif;
   --font-heading: Georgia, "Times New Roman", serif;
 }
@@ -72,6 +80,23 @@ a { color: var(--must); }
   background-color: var(--sage);
   background-size: cover;
   background-position: center;
+}
+
+@media (min-width: 861px) {
+  .home-hero {
+    min-height: calc(100dvh - 60px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-hero-image {
+    flex: 1;
+    min-height: 220px;
+  }
+
+  .home-intro {
+    flex-shrink: 0;
+  }
 }
 
 .home-intro { background: var(--cream); text-align: center; padding: 2.5rem 1rem 3rem; }
@@ -149,9 +174,129 @@ a { color: var(--must); }
 .form input, .form select, .form textarea { font: inherit; padding: 0.6rem 0.75rem; border: 1px solid #c9bcb3; border-radius: 4px; background: #fff; }
 .form .btn { justify-self: start; }
 
-.site-footer { background: var(--must-dark); color: rgba(255, 255, 255, 0.85); padding: 1.25rem 1rem; text-align: center; font-size: 0.9rem; }
-.site-footer p { margin: 0; }
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--must);
+  color: var(--cream);
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+  padding: 3rem 0;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 3rem;
+}
+
+/* Brand and project description */
+.footer-logo {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  letter-spacing: 0.12em;
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.footer-brand p {
+  margin: 1rem 0;
+  max-width: 320px;
+}
+
+.footer-slogan {
+  font-weight: 600;
+}
+
+/* Section headings */
+.site-footer h3 {
+  color: var(--cream);
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+/* Navigation links */
+.footer-navigation nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.site-footer a {
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Contact information and social media */
+.footer-contacts p {
+  margin: 0 0 0.5rem;
+}
+
+.footer-contacts h3:not(:first-child) {
+  margin-top: 1.5rem;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Copyright */
+.footer-copyright {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+  border-top: 1px solid rgba(246, 242, 233, 0.3);
+  padding: 1rem 0;
+  text-align: center;
+}
+
+.footer-copyright p {
+  margin: 0;
+}
+
+/* Project promoter */
+.footer-promoter {
+  background: var(--must-dark);
+  padding: 0.8rem 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.footer-promoter p {
+  margin: 0;
+}
+
+/* Responsive footer */
+@media (max-width: 760px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- Smooth scrolling ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Prevent the sticky header from covering the mission section */
+#missione {
+  scroll-margin-top: 60px;
+}
+
+/* Disable smooth scrolling for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

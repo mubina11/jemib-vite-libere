@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink, Link, Outlet, useLocation } from "react-router-dom";
 import { isSupabaseConfigured } from "../lib/supabase";
 import { CartIcon, GrapeIcon } from "./Icons.jsx";
+import Footer from "./footer.jsx";
 
 const CART_STORAGE_KEY = "vite-libere-cart";
 
@@ -114,11 +115,7 @@ export default function Layout() {
         <Outlet context={{ addToCart }} />
       </main>
 
-      <footer className="site-footer">
-        <div>
-          <p>© {new Date().getFullYear()} Vite Libere</p>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

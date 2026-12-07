@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { TargetIcon, ScaleIcon, UsersIcon, LeafIcon, AwardIcon } from "../components/Icons.jsx";
 
 // Put your own photos in /public/images using these file names (or change the paths here).
@@ -31,26 +30,28 @@ const values = [
 export default function Home() {
   return (
     <>
-      <div
-        className="home-hero-image"
-        role="img"
-        aria-label="Vigneti al tramonto con un casale in pietra"
-        style={{ backgroundImage: `url(${HERO_IMAGE})` }}
-      />
+  <div className="home-hero">
+    <div
+      className="home-hero-image"
+      role="img"
+      aria-label="Vigneti al tramonto con un casale in pietra"
+      style={{ backgroundImage: `url(${HERO_IMAGE})` }}
+    />
 
-      <section className="home-intro">
-        <p className="eyebrow">VITELIBERE</p>
-        <h1>La libertà non si compra, si assapora.</h1>
-        <p>
-          Vino biologico, terre restituite alla legalità e nuove prospettive di vita. Dalla Sicilia,
-          coltiviamo un futuro diverso.
-        </p>
-        <Link className="btn" to="/about">
-          Scopri il progetto
-        </Link>
-      </section>
+    <section className="home-intro">
+      <p className="eyebrow">VITELIBERE</p>
+      <h1>La libertà non si compra, si assapora.</h1>
+      <p>
+        Vino biologico, terre restituite alla legalità e nuove prospettive di vita. Dalla Sicilia,
+        coltiviamo un futuro diverso.
+      </p>
+      <a className="btn" href="#missione">
+        Scopri il progetto
+      </a>
+    </section>
+  </div>
 
-      <section className="home-mission">
+      <section className="home-mission" id="missione">
         <div className="home-mission-inner">
           <TargetIcon size={64} strokeWidth={1.3} />
           <div className="home-mission-text">
