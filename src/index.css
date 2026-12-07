@@ -716,3 +716,8 @@ html {
     object-fit: contain;
     flex-shrink: 0;
 }
+
+.experience-bottom {
+    min-height: 48px;
+    box-sizing: border-box;
+}
