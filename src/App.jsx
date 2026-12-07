@@ -7,6 +7,7 @@ import About from "./pages/About.jsx";
 import Contacts from "./pages/Contacts.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Experiences from "./pages/Experiences";
+import Checkout from "./pages/Checkout.jsx";
 
 export default function App() {
   return (
@@ -19,6 +20,8 @@ export default function App() {
         <Route path="about" element={<About />} />
         <Route path="contacts" element={<Contacts />} />
         <Route path="*" element={<NotFound />} />
+        <Route path="checkout" element={<Checkout />} />
+
       </Route>
     </Routes>
   );

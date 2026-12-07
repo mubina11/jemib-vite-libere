@@ -87,7 +87,7 @@ useEffect(() => {
 
       <img
         className="catalogue-intro-image"
-        src="/images/catalogue.webp"
+        src="/images/catalogue.png"
         alt="Vini Vite Libere tra i vigneti siciliani"
       />
       
@@ -182,23 +182,13 @@ useEffect(() => {
 
       {/* Wine catalogue */}
       <div className="grid">
-        {visible.map((w) => (
-          <article key={w.wine_id} className="card">
-            {w.image_url && (
-              <img src={w.image_url} alt={w.wine_name} loading="lazy" />
-            )}
-
-            <h2 className="wine-title">
-              {w.wine_name}
-              {w.line === "Insieme" && (
-                <span
-                  className="organic-dot"
-                  role="img"
-                  aria-label="Vino biologico"
-                  title="Vino biologico"
-                />
+        {visible.map((w) => {
+          const quantity = cart.find((item) => item.wine_id === w.wine_id)?.quantity || 0;
+          return (
+            <article key={w.wine_id} className="card">
+              {w.image_url && (
+                <img src={w.image_url} alt={w.wine_name} loading="lazy" />
               )}
-            </h2>
 
             <p className="wine-description">
               {w.description}
