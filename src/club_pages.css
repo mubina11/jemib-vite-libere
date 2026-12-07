@@ -136,15 +136,14 @@
 
 .adopt-club {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: 2fr 1fr;
     gap: 2rem;
     align-items: center;
-    padding-top: 2rem;
+    padding-top: 0.5rem;
 }
 
 .adopt-club-text {
-    border-right: 1px solid var(--line);
-    padding-right: 2rem;
+    line-height: 1.7;
 }
 
 .adopt-club-text h2 {
@@ -158,10 +157,11 @@
 .adopt-price {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    justify-content: center;
+    text-align: center;
     background: var(--mist);
     border-radius: 14px;
-    padding: 1.25rem 1.5rem;
+    padding: 1.5rem;
 }
 
 .adopt-price-leaf {
@@ -471,4 +471,20 @@
     .feature+.feature {
         border-left: 0;
     }
+}
+
+/* ---------- Adoption page introduction ---------- */
+
+.adopt-page {
+    background: var(--white);
+}
+
+.adopt-page h1 {
+    width: fit-content;
+    border-bottom: 2px solid var(--must);
+    padding-bottom: 1rem;
+}
+
+.adopt-page .catalogue-intro-image {
+    object-position: center;
 }

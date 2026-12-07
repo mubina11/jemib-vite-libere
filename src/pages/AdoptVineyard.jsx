@@ -81,30 +81,31 @@ export default function AdoptVineyard() {
   }
 
   return (
-    <div className="cream-page">
-      {/* Hero */}
-      <section className="adopt-hero" style={{ backgroundImage: `url(${HERO_IMAGE})` }}>
-        <div className="adopt-hero-text">
-          <h1>Adotta un vigna</h1>
-          <p>
-            Sostieni la nostra cooperativa, vivi la vigna da protagonista e fai crescere un progetto
-            di legalità, lavoro e rinascita.
-          </p>
-        </div>
-      </section>
+    <div className="adopt-page">
+  <div className="page">
 
-      <div className="wrap">
-        {/* Club */}
+    {/* Page introduction */}
+    <img
+      className="catalogue-intro-image"
+      src={HERO_IMAGE}
+      alt="Vigneti di Vite Libere"
+    />
+
+    <h1>Adotta una vigna</h1>
+
+        {/* Club introduction */}
         <section className="adopt-club">
           <div className="adopt-club-text">
-            <h2 className="serif">Il Club di Vite Libere</h2>
             <p>
-              Un abbonamento annuale che ti lega a uno dei nostri filari e ti permette di seguire da
-              vicino la vita in vigna, sostenendo concretamente il nostro progetto sociale in Sicilia.
+              Con il Club «Adotta un filare» entri a far parte della nostra
+              vigna, seguendone da vicino la crescita durante le stagioni.
+              Attraverso un abbonamento annuale sostieni concretamente
+              la nostra cooperativa e contribuisci a un progetto di
+              legalità, lavoro e rinascita in Sicilia.
             </p>
           </div>
+
           <div className="adopt-price">
-            <LeafIcon size={64} strokeWidth={1} className="adopt-price-leaf" />
             <div>
               <p className="adopt-price-amount">150 € / anno</p>
               <p className="adopt-price-note">IVA inclusa</p>
