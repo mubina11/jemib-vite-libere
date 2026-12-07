@@ -174,10 +174,7 @@ export default function Contacts() {
         </div>
       </div>
 
-      {/* Closing slogan */}
-      <div className="contacts-slogan">
-        La libertà si coltiva, la felicità si gusta.
-      </div>
+     
     </section>
   );
 }

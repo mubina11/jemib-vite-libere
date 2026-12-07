@@ -129,11 +129,17 @@ const total = selected && selected.price_type !== "quote"
   : null;
 
 const today = new Date();
-const minDate = [
+const openingDate = "2028-04-01";
+
+const todayDate = [
   today.getFullYear(),
   String(today.getMonth() + 1).padStart(2, "0"),
   String(today.getDate()).padStart(2, "0"),
 ].join("-");
+
+const minDate = todayDate > openingDate
+  ? todayDate
+  : openingDate;
 
 async function handleSubmit(e) {
   e.preventDefault();
@@ -146,8 +152,7 @@ async function handleSubmit(e) {
   if (form.booking_date < minDate) {
     setStatus({
       state: "error",
-      message: "Seleziona una data futura o quella odierna.",
-    });
+      message: `Seleziona una data a partire dal ${minDate.split("-").reverse().join("/")}.`,    });
     return;
   }
 
@@ -182,13 +187,13 @@ async function handleSubmit(e) {
         ...form,
         experience_id: selected.id,
         participants,
-      });
-
+        is_demo: true,
+        });
     if (error) throw error;
 
     setStatus({
       state: "success",
-      message: "Richiesta ricevuta! Ti contatteremo per confermare la tua esperienza.",
+      message: "Hai appena provato in anteprima il nostro sistema di prenotazione. Le esperienze enoturistiche saranno disponibili da aprile 2028. Non vediamo l'ora di accoglierti tra i nostri filari!",
     });
   } catch (error) {
     console.error(error);
@@ -216,6 +221,34 @@ async function handleSubmit(e) {
         Visite, degustazioni e momenti speciali tra i nostri filari,
         per scoprire la Sicilia autentica e il valore del nostro progetto.
       </p>
+
+      <div className="experiences-disclaimer">
+  <svg
+    width="32"
+    height="32"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="3" y="5" width="18" height="16" rx="2" />
+    <path d="M16 3v4M8 3v4M3 10h18" />
+    <path d="M12 14v4M10 16h4" />
+  </svg>
+
+    <div>
+        <h2>Ti aspettiamo da aprile 2028!</h2>
+        <p>
+        Le esperienze enoturistiche saranno disponibili a partire
+        da aprile 2028, al termine dei lavori di recupero degli
+        spazi aziendali. Nel frattempo, scopri le nostre attività
+        e prova in anteprima il sistema di prenotazione.
+        </p>
+    </div>
+    </div>
 
       {/* Loading and error messages */}
       {loading && (
@@ -322,8 +355,13 @@ async function handleSubmit(e) {
 
                 {status.state === "success" ? (
                 <div className="experience-confirmation">
-                    <h2>Richiesta inviata!</h2>
+                    <h2>Simulazione completata!</h2>
+
                     <p>{status.message}</p>
+
+                    <p className="adopt-modal-note">
+                    Nessuna prenotazione effettiva è stata effettuata.
+                    </p>
 
                     <button
                     type="button"
@@ -429,8 +467,8 @@ async function handleSubmit(e) {
                         disabled={status.state === "sending"}
                     >
                         {status.state === "sending"
-                        ? "Invio in corso…"
-                        : "Invia richiesta"}
+                            ? "Simulazione in corso…"
+                            : "Simula prenotazione"}
                     </button>
 
                     {status.state === "error" && (
@@ -439,8 +477,10 @@ async function handleSubmit(e) {
                     </form>
 
                     <p className="adopt-modal-note">
-                    La richiesta è soggetta a conferma e non
-                    comporta alcun pagamento.
+                        Questa è una simulazione dimostrativa.
+                        Utilizza esclusivamente dati di prova.
+                        Nessuna prenotazione reale o pagamento
+                        verrà effettuato.
                     </p>
                 </>
                 )}

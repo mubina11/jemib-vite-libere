@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { useOutletContext } from "react-router-dom";
 import { useSupabaseQuery } from "../hooks/useSupabaseQuery";
 import { isSupabaseConfigured } from "../lib/supabase";
@@ -28,6 +28,28 @@ const SUBFILTERS = {
 export default function Catalogue() {
   const [category, setCategory] = useState("all");
   const [selection, setSelection] = useState("");
+
+  const [tenutaModalOpen, setTenutaModalOpen] = useState(false);
+
+useEffect(() => {
+  if (!tenutaModalOpen) return;
+
+  const previousOverflow = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+
+  const handleEscape = (event) => {
+    if (event.key === "Escape") {
+      setTenutaModalOpen(false);
+    }
+  };
+
+  window.addEventListener("keydown", handleEscape);
+
+  return () => {
+    document.body.style.overflow = previousOverflow;
+    window.removeEventListener("keydown", handleEscape);
+  };
+}, [tenutaModalOpen]);
 
   const { addToCart } = useOutletContext();
 
@@ -198,13 +220,88 @@ export default function Catalogue() {
             <button
               className="btn add-to-cart"
               disabled={!w.in_stock}
-              onClick={() => addToCart(w)}
+              onClick={() => {
+                if (w.line === "Tenuta") {
+                  setTenutaModalOpen(true);
+                } else {
+                  addToCart(w);
+                }
+              }}
             >
               {w.in_stock ? "Aggiungi al carrello" : "Non disponibile"}
             </button>
           </article>
         ))}
       </div>
+
+      {/* Tenuta availability modal */}
+      {tenutaModalOpen && (
+        <div
+          className="adopt-modal-overlay"
+          onClick={() => setTenutaModalOpen(false)}
+        >
+          <div
+            className="adopt-modal tenuta-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tenuta-modal-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="adopt-modal-header">
+              <h2 id="tenuta-modal-title">
+                Disponibile dal 2028
+              </h2>
+
+              <button
+                type="button"
+                className="adopt-modal-close"
+                aria-label="Chiudi"
+                onClick={() => setTenutaModalOpen(false)}
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="adopt-modal-body tenuta-modal-body">
+              <svg
+                width="48"
+                height="48"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M16 3v4M8 3v4M3 10h18" />
+                <path d="M12 13v3l2 1" />
+              </svg>
+
+              <h2>Ogni buon vino richiede tempo.</h2>
+
+              <p>
+                I vini della linea Tenuta saranno disponibili
+                per l'acquisto a partire dai primi mesi del 2028.
+              </p>
+
+              <p>
+                Non vediamo l'ora di condividere con te
+                i frutti del nostro lavoro!
+              </p>
+
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setTenutaModalOpen(false)}
+              >
+                Continua a esplorare
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
