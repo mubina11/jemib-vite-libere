@@ -43,13 +43,28 @@ const steps = [
   { title: "Vivi l'esperienza", text: "Ricevi le tue bottiglie e l'invito alla vendemmia." },
 ];
 
-// TODO: replace the placeholder answers with your real ones.
 const faqs = [
-  { q: "Posso regalare l'abbonamento a qualcuno?", a: "Risposta da completare." },
-  { q: "Quando ricevo le bottiglie?", a: "Risposta da completare." },
-  { q: "Posso visitare la vigna anche al di fuori della vendemmia?", a: "Risposta da completare." },
+  {
+    q: "Quanto dura l'abbonamento e quanto costa?",
+    a: "L'abbonamento al Club «Adotta un filare» ha durata annuale e un costo di 150 €, IVA inclusa.",
+  },
+  {
+    q: "Quali vini riceverò con l'abbonamento?",
+    a: "Ogni anno riceverai sei bottiglie della linea Tenuta di Vite Libere.",
+  },
+  {
+    q: "Come posso seguire la crescita del mio filare?",
+    a: "Potrai accedere a un diario digitale tramite QR code, con foto e video stagionali che raccontano la crescita del tuo filare.",
+  },
+  {
+    q: "Il mio filare sarà riconoscibile?",
+    a: "Sì, sul filare adottato verrà posizionata una targhetta personalizzata con il tuo nome.",
+  },
+  {
+    q: "Posso visitare la vigna anche al di fuori della vendemmia?",
+    a: "Sì, Vite Libere propone visite, degustazioni e altre attività durante l'anno. Puoi consultare le proposte nella pagina Esperienze in vigna.",
+  },
 ];
-
 const empty = { plot_id: "", full_name: "", email: "", message: "" };
 
 export default function AdoptVineyard() {
