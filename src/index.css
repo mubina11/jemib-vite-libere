@@ -46,9 +46,27 @@ a { color: var(--must); }
 
 /* ---------- Header ---------- */
 .site-header { background: var(--must); color: #fff; position: sticky; top: 0; z-index: 10; }
-.header-inner { width: min(1120px, 100% - 2rem); margin-inline: auto; display: flex; align-items: center; justify-content: flex-start; min-height: 60px; flex-wrap: wrap; }
+.header-inner { 
+  width: min(1120px, 100% - 2rem); 
+  margin-inline: auto; 
+  display: flex; 
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 85px; 
+  flex-wrap: wrap; }
+
 .brand { display: flex; align-items: center; gap: 1rem; color: #fff; text-decoration: none; }
-.brand-name { border-left: 1px solid rgba(255, 255, 255, 0.45); padding-left: 1rem; font-size: 1.35rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+
+.brand-name {
+    border-left: 1px solid rgba(255, 255, 255, 0.45);
+    padding-left: 1rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
 .nav { display: flex; gap: 2rem; margin-left: auto; }
 .nav a { color: #fff; text-decoration: none; padding: 0.2rem 0; border-bottom: 2px solid transparent; font-size: 0.95rem; }
 .nav a:hover { border-color: rgba(255, 255, 255, 0.5); }
@@ -681,4 +699,11 @@ html {
 
 .contacts-page .catalogue-intro-image {
     object-position: 100%;
+}
+
+.brand-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
