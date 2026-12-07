@@ -29,7 +29,7 @@ export default function Catalogue() {
   const [category, setCategory] = useState("all");
   const [selection, setSelection] = useState("");
 
-  const { addToCart } = useOutletContext();
+  const { addToCart, cart, changeQuantity } = useOutletContext();
 
   const { data: wines, loading, error } = useSupabaseQuery((db) =>
   db.from("wines")
@@ -64,7 +64,7 @@ export default function Catalogue() {
 
       <img
         className="catalogue-intro-image"
-        src="/images/catalogue.webp"
+        src="/images/catalogue.png"
         alt="Vini Vite Libere tra i vigneti siciliani"
       />
       
@@ -158,52 +158,75 @@ export default function Catalogue() {
 
       {/* Wine catalogue */}
       <div className="grid">
-        {visible.map((w) => (
-          <article key={w.wine_id} className="card">
-            {w.image_url && (
-              <img src={w.image_url} alt={w.wine_name} loading="lazy" />
-            )}
-
-            <h2 className="wine-title">
-              {w.wine_name}
-              {w.line === "Insieme" && (
-                <span
-                  className="organic-dot"
-                  role="img"
-                  aria-label="Vino biologico"
-                  title="Vino biologico"
-                />
+        {visible.map((w) => {
+          const quantity = cart.find((item) => item.wine_id === w.wine_id)?.quantity || 0;
+          return (
+            <article key={w.wine_id} className="card">
+              {w.image_url && (
+                <img src={w.image_url} alt={w.wine_name} loading="lazy" />
               )}
-            </h2>
 
-            <p className="wine-description">
-              {w.description}
-            </p>
+              <h2 className="wine-title">
+                {w.wine_name}
+                {w.line === "Insieme" && (
+                  <span
+                    className="organic-dot"
+                    role="img"
+                    aria-label="Vino biologico"
+                    title="Vino biologico"
+                  />
+                )}
+              </h2>
 
-            <div className="wine-tags">
-              <span>Linea: {w.line}</span>
-              <span>Etichetta: {w.label}</span>
-              <span>Tipologia: {TYPE_LABELS[w.type]}</span>
-            </div>
+              <p className="wine-description">
+                {w.description}
+              </p>
 
-            <p className="price">
-              {Number(w.price).toLocaleString("it-IT", {
-                style: "currency",
-                currency: "EUR",
-              })}
-            </p>
+              <div className="wine-tags">
+                <span>Linea: {w.line}</span>
+                <span>Etichetta: {w.label}</span>
+                <span>Tipologia: {TYPE_LABELS[w.type]}</span>
+              </div>
 
-            {!w.in_stock && <p className="muted">Esaurito</p>}
+              <p className="price">
+                {Number(w.price).toLocaleString("it-IT", {
+                  style: "currency",
+                  currency: "EUR",
+                })}
+              </p>
 
-            <button
-              className="btn add-to-cart"
-              disabled={!w.in_stock}
-              onClick={() => addToCart(w)}
-            >
-              {w.in_stock ? "Aggiungi al carrello" : "Non disponibile"}
-            </button>
-          </article>
-        ))}
+              {!w.in_stock && <p className="muted">Esaurito</p>}
+
+              {!w.in_stock ? (
+                <button className="btn add-to-cart" disabled>
+                  Non disponibile
+                </button>
+              ) : quantity > 0 ? (
+                <div className="catalogue-quantity" aria-label={`Quantità di ${w.wine_name} nel carrello`}>
+                  <button
+                    type="button"
+                    onClick={() => changeQuantity(w.wine_id, -1)}
+                    aria-label={`Rimuovi una bottiglia di ${w.wine_name}`}
+                  >
+                    −
+                  </button>
+                  <span aria-live="polite">{quantity}</span>
+                  <button
+                    type="button"
+                    onClick={() => changeQuantity(w.wine_id, 1)}
+                    aria-label={`Aggiungi una bottiglia di ${w.wine_name}`}
+                  >
+                    +
+                  </button>
+                </div>
+              ) : (
+                <button className="btn add-to-cart" onClick={() => addToCart(w)}>
+                  Aggiungi al carrello
+                </button>
+              )}
+            </article>
+          );
+        })}
       </div>
     </section>
   );
