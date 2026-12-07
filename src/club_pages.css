@@ -1,4 +1,4 @@
-/* Styles for "Adotta una vigna" and "Le persone". Imported in main.jsx after index.css. */
+/* Styles for "Adotta un filare" and "Le persone". Imported in main.jsx after index.css. */
 
 :root {
     --cream: #fbf3ea;
@@ -508,4 +508,118 @@
 .about-intro {
     line-height: 1.7;
     margin-bottom: 2rem;
+}
+
+/* Adoption modal */
+
+.adopt-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.adopt-modal {
+    width: 100%;
+    max-width: 500px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    background: var(--cream);
+    border-radius: 14px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.adopt-modal-header {
+    position: relative;
+    background: var(--must);
+    color: var(--cream);
+    padding: 1.5rem 3rem 1.5rem 2rem;
+}
+
+.adopt-modal-header h2 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--cream);
+    margin: 0 0 0.5rem;
+}
+
+.adopt-modal-header p {
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.adopt-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    color: var(--cream);
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.adopt-modal-body {
+    padding: 1.5rem 2rem;
+}
+
+.adopt-modal-intro {
+    background: var(--sage);
+    color: var(--ink);
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin: 0 0 1.5rem;
+}
+
+.adopt-modal .form {
+    width: 100%;
+    max-width: none;
+}
+
+.adopt-modal .form label {
+    color: var(--must);
+    font-size: 0.9rem;
+}
+
+.adopt-modal input,
+.adopt-modal select,
+.adopt-modal textarea {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--stone);
+    border-radius: 6px;
+}
+
+.adopt-modal .btn {
+    width: 100%;
+}
+
+.adopt-modal-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-align: center;
+    margin: 1rem 0 0;
+}
+
+/* Mobile adaptation */
+
+@media (max-width: 480px) {
+    .adopt-modal-header {
+        padding: 1.25rem 3rem 1.25rem 1.25rem;
+    }
+
+    .adopt-modal-body {
+        padding: 1.25rem;
+    }
+
+    .adopt-modal-header h2 {
+        font-size: 1.5rem;
+    }
 }

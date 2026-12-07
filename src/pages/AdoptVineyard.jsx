@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { supabase, isSupabaseConfigured } from "../lib/supabase";
 import { useSupabaseQuery } from "../hooks/useSupabaseQuery";
 import {
@@ -57,7 +57,26 @@ export default function AdoptVineyard() {
     db.from("vineyard_plots").select("*").eq("available", true).order("name")
   );
   const [form, setForm] = useState(empty);
-  const [status, setStatus] = useState({ state: "idle", message: "" });
+const [status, setStatus] = useState({ state: "idle", message: "" });
+const [modalOpen, setModalOpen] = useState(false);
+
+useEffect(() => {
+  if (!modalOpen) return;
+
+  const previousOverflow = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+
+  const handleEscape = (e) => {
+    if (e.key === "Escape") setModalOpen(false);
+  };
+
+  window.addEventListener("keydown", handleEscape);
+
+  return () => {
+    document.body.style.overflow = previousOverflow;
+    window.removeEventListener("keydown", handleEscape);
+  };
+}, [modalOpen]);
 
   const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -73,8 +92,21 @@ export default function AdoptVineyard() {
       plot_id: Number(form.plot_id),
     });
     if (error) {
-      setStatus({ state: "error", message: `Invio non riuscito: ${error.message}` });
-    } else {
+  if (
+    error.code === "23505" ||
+    error.message.includes("Filare non disponibile")
+  ) {
+    setStatus({
+      state: "error",
+      message: "Il filare selezionato è già in fase di adozione. Ti invitiamo a sceglierne un altro.",
+    });
+  } else {
+    setStatus({
+      state: "error",
+      message: "Non è stato possibile inviare la richiesta. Riprova più tardi.",
+    });
+  }
+} else {
       setStatus({ state: "success", message: "Richiesta inviata. Ti scriveremo presto." });
       setForm(empty);
     }
@@ -91,7 +123,7 @@ export default function AdoptVineyard() {
       alt="Vigneti di Vite Libere"
     />
 
-    <h1>Adotta una vigna</h1>
+    <h1>Adotta un filare</h1>
 
         {/* Club introduction */}
         <section className="adopt-club">
@@ -109,9 +141,13 @@ export default function AdoptVineyard() {
             <div>
               <p className="adopt-price-amount">150 € / anno</p>
               <p className="adopt-price-note">IVA inclusa</p>
-              <a className="btn" href="#aderisci">
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setModalOpen(true)}
+              >
                 Aderisci al Club →
-              </a>
+              </button>
             </div>
           </div>
         </section>
@@ -178,50 +214,138 @@ export default function AdoptVineyard() {
           ))}
         </section>
 
-        {/* Sign-up form (saves to the "adoptions" table) */}
-        <section id="aderisci" className="block adopt-join">
-          <h2 className="section-title">Aderisci al Club</h2>
+        {/* Adoption modal */}
+        {modalOpen && (
+          <div
+            className="adopt-modal-overlay"
+            onClick={() => setModalOpen(false)}
+          >
+            <div
+              className="adopt-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="adopt-modal-title"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="adopt-modal-header">
+                <h2 id="adopt-modal-title">Aderisci al Club</h2>
+                <p>Adotta un filare · 150 € / anno</p>
 
-          {!isSupabaseConfigured && <p className="muted">Collega Supabase per caricare i filari.</p>}
-          {loading && <p className="muted">Caricamento dei filari…</p>}
-          {error && <p className="error">Impossibile caricare i filari: {error}</p>}
-          {isSupabaseConfigured && !loading && !error && plots.length === 0 && (
-            <p className="muted">Nessun filare disponibile al momento.</p>
-          )}
+                <button
+                  type="button"
+                  className="adopt-modal-close"
+                  aria-label="Chiudi"
+                  onClick={() => setModalOpen(false)}
+                >
+                  ×
+                </button>
+              </div>
 
-          <form className="form" onSubmit={handleSubmit}>
-            <label>
-              Filare
-              <select name="plot_id" value={form.plot_id} onChange={update} required>
-                <option value="" disabled>
-                  Scegli un filare
-                </option>
-                {plots.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Nome e cognome
-              <input name="full_name" value={form.full_name} onChange={update} required />
-            </label>
-            <label>
-              Email
-              <input type="email" name="email" value={form.email} onChange={update} required />
-            </label>
-            <label>
-              Messaggio (facoltativo)
-              <textarea name="message" rows="4" value={form.message} onChange={update} />
-            </label>
-            <button className="btn" disabled={status.state === "sending"}>
-              {status.state === "sending" ? "Invio in corso…" : "Invia richiesta"}
-            </button>
-            {status.state === "success" && <p className="success">{status.message}</p>}
-            {status.state === "error" && <p className="error">{status.message}</p>}
-          </form>
-        </section>
+              <div className="adopt-modal-body">
+                <p className="adopt-modal-intro">
+                  Entra a far parte della nostra vigna e contribuisci
+                  al progetto Vite Libere.
+                </p>
+
+                {loading && (
+                  <p className="muted">Caricamento dei filari…</p>
+                )}
+
+                {error && (
+                  <p className="error">
+                    Impossibile caricare i filari.
+                  </p>
+                )}
+
+                {!loading && !error && plots.length === 0 && (
+                  <p className="muted">
+                    Nessun filare disponibile al momento.
+                  </p>
+                )}
+
+                <form className="form" onSubmit={handleSubmit}>
+                  <label>
+                    Filare
+                    <select
+                      name="plot_id"
+                      value={form.plot_id}
+                      onChange={update}
+                      required
+                    >
+                      <option value="" disabled>
+                        Scegli un filare
+                      </option>
+                      {plots.map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
+                  <label>
+                    Nome e cognome
+                    <input
+                      name="full_name"
+                      value={form.full_name}
+                      onChange={update}
+                      required
+                    />
+                  </label>
+
+                  <label>
+                    Email
+                    <input
+                      type="email"
+                      name="email"
+                      value={form.email}
+                      onChange={update}
+                      required
+                    />
+                  </label>
+
+                  <label>
+                    Messaggio (facoltativo)
+                    <textarea
+                      name="message"
+                      rows="3"
+                      value={form.message}
+                      onChange={update}
+                    />
+                  </label>
+
+                  <button
+                    type="submit"
+                    className="btn"
+                    disabled={
+                      status.state === "sending" ||
+                      loading ||
+                      !!error ||
+                      plots.length === 0 ||
+                      !isSupabaseConfigured
+                    }
+                  >
+                    {status.state === "sending"
+                      ? "Invio in corso…"
+                      : "Invia richiesta"}
+                  </button>
+
+                  {status.state === "success" && (
+                    <p className="success">{status.message}</p>
+                  )}
+
+                  {status.state === "error" && (
+                    <p className="error">{status.message}</p>
+                  )}
+                </form>
+
+                <p className="adopt-modal-note">
+                  L'invio della richiesta non comporta alcun pagamento.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
