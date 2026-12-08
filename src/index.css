@@ -172,22 +172,97 @@
       font-weight: 700;
   }
   
-  @media (max-width: 860px) {
-      .menu-toggle {
-          display: block;
-      }
-      .nav {
-          display: none;
-          flex-direction: column;
-          gap: 0.5rem;
-          width: 100%;
-          padding: 0.5rem 0 1rem;
-      }
-      .nav.open {
-          display: flex;
-      }
-  }
-  
+/* Responsive header */
+
+@media (max-width: 1100px) {
+
+    .header-inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        min-height: 75px;
+        gap: 0.5rem;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        border: none;
+        padding: 0;
+        width: 44px;
+        height: 44px;
+        font-size: 1.8rem;
+        line-height: 1;
+    }
+
+    .brand {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: center;
+        gap: 0;
+    }
+
+    .site-header .brand-logo {
+    display: none;
+    }
+
+    .brand-name {
+        display: block;
+        border-left: none;
+        padding-left: 0;
+        font-size: clamp(0.95rem, 4.5vw, 1.5rem);
+        letter-spacing: 0.1em;
+        white-space: nowrap;
+        color: var(--cream);
+    }
+    .cart-toggle {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+        margin-left: 0;
+        border: none;
+        padding: 0.5rem;
+        min-height: 44px;
+    }
+
+    .cart-label {
+        display: none;
+    }
+
+    .nav {
+        display: none;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0.5rem 0 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+        max-height: calc(100dvh - 90px);
+        overflow-y: auto;
+    }
+
+    .nav.open {
+        display: flex;
+    }
+
+    .nav a {
+        padding: 0.85rem 0.5rem;
+        font-size: 0.95rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .nav a.active {
+        background: rgba(255, 255, 255, 0.08);
+        border-bottom-color: var(--cream);
+    }
+}
+
   .notice {
       background: #fff6dd;
       border-bottom: 1px solid #e8d8a0;
@@ -469,6 +544,17 @@
       margin-bottom: 0.75rem;
   }
   
+/* Wine bottle size adjustment */
+
+.catalogue-page .card img[src$="grillo.webp"] {
+    transform: scale(1.10);
+}
+
+.catalogue-page .card img[src$="biancosicilia.webp"],
+.catalogue-page .card img[src$="rossosicilia.webp"] {
+    transform: scale(1.01);
+}
+
   .card p {
       margin: 0.4rem 0;
   }
@@ -679,113 +765,176 @@
       border-bottom: 1px solid var(--stone);
       padding-bottom: 1rem;
   }
-  /* ---------- Footer ---------- */
-  
-  .site-footer {
-      background: var(--must);
-      color: var(--cream);
-      font-size: 0.9rem;
-  }
-  
-  .footer-inner {
-      width: min(1120px, 100% - 2rem);
-      margin-inline: auto;
-      padding: 3rem 0;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 3rem;
-  }
-  /* Brand and project description */
-  
-  .footer-logo {
-      font-family: var(--font-heading);
-      font-size: 1.8rem;
-      letter-spacing: 0.12em;
-      color: var(--cream);
-      text-decoration: none;
-  }
-  
-  .footer-brand p {
-      margin: 1rem 0;
-      max-width: 320px;
-  }
-  
-  .footer-slogan {
-      font-weight: 600;
-  }
-  /* Section headings */
-  
-  .site-footer h3 {
-      color: var(--cream);
-      font-size: 1.3rem;
-      margin-bottom: 1rem;
-  }
-  /* Navigation links */
-  
-  .footer-navigation nav {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.6rem;
-  }
-  
-  .site-footer a {
-      color: var(--cream);
-      text-decoration: none;
-  }
-  
-  .site-footer a:hover {
-      text-decoration: underline;
-  }
-  /* Contact information and social media */
-  
-  .footer-contacts p {
-      margin: 0 0 0.5rem;
-  }
-  
-  .footer-contacts h3:not(:first-child) {
-      margin-top: 1.5rem;
-  }
-  
-  .footer-socials {
-      display: flex;
-      gap: 1rem;
-  }
-  /* Copyright */
-  
-  .footer-copyright {
-      width: min(1120px, 100% - 2rem);
-      margin-inline: auto;
-      border-top: 1px solid rgba(246, 242, 233, 0.3);
-      padding: 1rem 0;
-      text-align: center;
-  }
-  
-  .footer-copyright p {
-      margin: 0;
-  }
-  /* Project promoter */
-  
-  .footer-promoter {
-      background: var(--must-dark);
-      padding: 0.8rem 1rem;
-      text-align: center;
-      font-size: 0.8rem;
-  }
-  
-  .footer-promoter p {
-      margin: 0;
-  }
-  /* Responsive footer */
-  
-  @media (max-width: 760px) {
-      .footer-inner {
-          grid-template-columns: 1fr;
-          gap: 2rem;
-          padding: 2rem 0;
-      }
-  }
-  
+/* ---------- Footer ---------- */
+
+.site-footer {
+    background: var(--must);
+    color: var(--cream);
+    font-size: 0.85rem;
+}
+
+.footer-inner {
+    width: min(1120px, 100% - 2rem);
+    margin-inline: auto;
+    padding: 2rem 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+    align-items: start;
+}
+
+/* Brand */
+
+.footer-logo {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    color: var(--cream);
+    text-decoration: none;
+    margin-bottom: 0.75rem;
+}
+
+.footer-brand p {
+    margin: 0 0 0.75rem;
+    max-width: 340px;
+    line-height: 1.6;
+}
+
+.footer-slogan {
+    font-weight: 600;
+}
+
+/* Section headings */
+
+.site-footer h3 {
+    color: var(--cream);
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Navigation */
+
+.footer-navigation nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+}
+
+.site-footer a {
+    color: var(--cream);
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Contact information */
+
+.footer-contacts {
+    overflow-wrap: anywhere;
+}
+
+.footer-contacts p {
+    margin: 0 0 0.4rem;
+}
+
+.footer-contacts .footer-demo-note {
+    font-size: 0.75rem;
+    font-style: italic;
+    opacity: 0.8;
+    margin-top: 0.5rem;
+}
+
+/* Social media */
+
+.footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.75rem;
+}
+
+/* Copyright and project credits */
+
+.footer-bottom {
+    background: var(--must-dark);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1rem;
+    text-align: center;
+    font-size: 0.75rem;
+}
+
+.footer-separator {
+    opacity: 0.65;
+}
+
+/* Responsive footer */
+
+@media (max-width: 900px) {
+
+    .footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        padding: 1.5rem 0;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid rgba(246, 242, 233, 0.3);
+    }
+
+    .footer-brand p {
+        max-width: 400px;
+        margin: 0 auto 0.6rem;
+    }
+
+    .footer-socials {
+        justify-content: center;
+        margin-top: 0.75rem;
+    }
+
+    .footer-navigation,
+    .footer-contacts {
+        min-width: 0;
+    }
+
+    .site-footer h3 {
+        font-size: 1.1rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 0.2rem;
+        font-size: 0.7rem;
+    }
+
+    .footer-separator {
+        display: none;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .footer-inner {
+        font-size: 0.75rem;
+        gap: 1rem;
+    }
+
+    .site-footer h3 {
+        font-size: 1rem;
+    }
+}
+
   @media (prefers-reduced-motion: reduce) {
       * {
           transition: none !important;
@@ -1340,3 +1489,182 @@
       font-weight: 400;
       font-size: 0.9rem;
   }
+
+/* Homepage sections refinement */
+
+/* Uniform section titles */
+
+.home-mission-text h2,
+.home-story-title,
+.home-values-title {
+    font-family: var(--font-heading);
+    font-size: 1.9rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 2rem;
+}
+
+/* Decorative line under titles */
+
+.home-mission-text h2,
+.home-story-title,
+.home-values-title {
+    width: fit-content;
+    margin-inline: auto;
+}
+
+.home-mission-text h2::after,
+.home-story-title::after,
+.home-values-title::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    margin: 0.75rem auto 0;
+}
+
+/* Mission */
+
+.home-mission {
+    padding: 3rem 1.5rem;
+    background: var(--must);
+    color: var(--cream);
+}
+
+.home-mission-inner {
+    display: block;
+    width: min(850px, 100%);
+    margin-inline: auto;
+    text-align: center;
+}
+
+.home-mission-text {
+    border: none;
+    padding: 0;
+    text-align: center;
+}
+
+.home-mission-text h2 {
+    color: var(--cream);
+}
+
+.home-mission-text p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* Story */
+
+.home-story {
+    padding: 3.5rem 1.5rem;
+    background: var(--white);
+}
+
+.home-story-title {
+    color: var(--must);
+}
+
+.home-story-inner {
+    width: min(1120px, 100%);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: stretch;
+}
+
+.home-story-inner p {
+    line-height: 1.8;
+}
+
+.home-story-inner p:last-child {
+    margin-bottom: 0;
+}
+
+.home-story-image {
+    width: 100%;
+    min-height: 240px;
+    aspect-ratio: auto;
+    border-radius: 16px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Values */
+
+.home-values {
+    padding: 3.5rem 1.5rem;
+}
+
+.home-values-title {
+    color: var(--must);
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+    .home-story-inner {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .home-story-image {
+        aspect-ratio: 16 / 10;
+        min-height: 0;
+    }
+
+    .home-mission-text h2,
+    .home-story-title,
+    .home-values-title {
+        font-size: 1.6rem;
+    }
+
+    .home-mission,
+    .home-story,
+    .home-values {
+        padding: 2.5rem 1.25rem;
+    }
+}
+
+.home-values .home-values-title {
+    display: table;
+    width: fit-content;
+    margin: 0 auto 2rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--must);
+}
+
+.home-values .home-values-title::after {
+    display: none;
+}
+
+/* Demonstration contact information */
+
+.contacts-demo-note {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.footer-demo-note {
+    font-size: 0.75rem;
+    font-style: italic;
+    opacity: 0.8;
+    margin-top: 1rem;
+}
+
+/* Desktop footer brand underline */
+
+@media (min-width: 901px) {
+    .footer-logo {
+        border-bottom: 1px solid var(--cream);
+        padding-bottom: 0.6rem;
+        margin-bottom: 0.9rem;
+    }
+}
