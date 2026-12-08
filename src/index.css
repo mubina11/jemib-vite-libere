@@ -193,11 +193,8 @@ a { color: var(--must); }
   }
 
   .home-hero-image { flex: 1; min-height: 220px; }
-  .home-intro {
-    flex-shrink: 0;
-  }
+  .home-intro { flex-shrink: 0; }
 }
-
 .home-intro { background: var(--cream); text-align: center; padding: 2.5rem 1rem 3rem; }
 .home-intro > * { max-width: 760px; margin-inline: auto; }
 .home-intro .eyebrow { color: var(--must); font-weight: 800; letter-spacing: 0.3em; margin-bottom: 0.5rem; }
@@ -397,17 +394,9 @@ a { color: var(--must); }
   .catalogue-intro-image {
     height: 280px;
     object-position: right 85%;
+
   }
 }
-
-/* ---------- Mobile catalogue introduction ---------- */
-@media (max-width: 768px) {
-  .catalogue-intro {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-}
-
 .catalogue-page .filters {
   border-bottom: 1px solid var(--stone);
   padding-bottom: 1rem;
@@ -831,16 +820,13 @@ html {
   
   @media (max-width: 480px) {
       .experiences-grid,
-  .experiences-grid,
-  .experiences-services {
-    grid-template-columns: 1fr;
+      .experiences-services {
+          grid-template-columns: 1fr;
+      }
+      .experience-service+.experience-service {
+          border-left: 0;
+      }
   }
-
-  .experience-service + .experience-service {
-    border-left: 0;
-  }
-}
-
 /* ---------- Contacts page ---------- */
 
 .contacts-page h1 {
@@ -1320,4 +1306,11 @@ html {
   .birthdate-error {
       font-weight: 400;
       font-size: 0.9rem;
+  }
+
+  @media (max-width: 768px) {
+      .catalogue-intro {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+      }
   }
