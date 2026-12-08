@@ -43,7 +43,7 @@ export default function Contacts() {
 
       setStatus({
         state: "success",
-        message: "Messaggio inviato correttamente!",
+        message: "Messaggio dimostrativo registrato correttamente!",
       });
 
       setForm(empty);
@@ -76,37 +76,49 @@ export default function Contacts() {
 
         {/* Contact information */}
         <aside className="contacts-info">
-          <h2>I nostri recapiti</h2>
+        <h2>I nostri recapiti</h2>
 
-          <div className="contact-detail">
-            <h3>Dove siamo</h3>
-            <p>Sicilia, Italia</p>
-          </div>
+        <div className="contact-detail">
+          <h3>Dove siamo</h3>
+          <p>Provincia di Trapani, Sicilia</p>
+        </div>
 
-          <div className="contact-detail">
-            <h3>Email</h3>
-            <p>Indirizzo email da definire</p>
-          </div>
+        <div className="contact-detail">
+          <h3>Email</h3>
+          <p>info@vitelibere.example</p>
+        </div>
 
-          <div className="contact-detail">
-            <h3>Telefono</h3>
-            <p>Numero di telefono da definire</p>
-          </div>
+        <div className="contact-detail">
+          <h3>Telefono</h3>
+          <p>+39 XXX XXX XXXX</p>
+        </div>
 
-          <div className="contact-detail">
-            <h3>Orari di apertura</h3>
-            <p>Orari da definire</p>
-          </div>
+        <div className="contact-detail">
+          <h3>Orari di contatto</h3>
+          <p>Lunedì – Venerdì</p>
+          <p>9:00 – 17:00</p>
+        </div>
 
-          <div className="contacts-social">
-            <h3>Seguici sui social</h3>
-            <p>Instagram · Facebook</p>
-          </div>
-        </aside>
+        <div className="contacts-social">
+          <h3>Seguici sui social</h3>
+          <p>Instagram · Facebook</p>
+        </div>
+
+        <p className="contacts-demo-note">
+          Recapiti, orari e riferimenti social dimostrativi,
+          in attesa della definizione dei contatti ufficiali
+          del progetto.
+        </p>
+      </aside>
 
         {/* Contact form */}
         <div className="contacts-form">
           <h2>Scrivici</h2>
+
+          <p className="contacts-demo-note">
+            Questo modulo è attivo a scopo dimostrativo.
+            Si prega di utilizzare esclusivamente dati fittizi.
+          </p>
 
           <form className="form" onSubmit={handleSubmit}>
             <label>

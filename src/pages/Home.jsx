@@ -53,33 +53,49 @@ export default function Home() {
 
       <section className="home-mission" id="missione">
         <div className="home-mission-inner">
-          <TargetIcon size={64} strokeWidth={1.3} />
           <div className="home-mission-text">
             <h2>La nostra missione</h2>
             <p>
-              Restituire valore a un territorio segnato dalla criminalità organizzata, recuperando{" "}
-              <strong>dodici ettari</strong> di terra in provincia di Trapani e trasformandoli in
-              un'opportunità di riscatto, inclusione e lavoro attraverso la viticoltura biologica.
+              Crediamo in un'agricoltura capace di generare valore
+              non solo economico, ma anche umano e sociale.
+              Vogliamo dimostrare che qualità, sostenibilità e
+              responsabilità possono crescere insieme, costruendo
+              un futuro in cui il lavoro sia uno strumento di
+              dignità e il vino un simbolo di cambiamento.
             </p>
           </div>
         </div>
       </section>
 
       <section className="home-story">
+        <h2 className="home-story-title">La nostra storia</h2>
         <div className="home-story-inner">
           <div>
-            <h2>La nostra storia</h2>
             <p>
-              Vite Libera è un progetto promosso da <strong>VinLiber</strong>, cantina sociale attiva
-              dal 2008 tra Siena e Grosseto, che da anni unisce qualità enologica, sostenibilità e
-              valore sociale.
-            </p>
-            <p>
-              Oggi questa esperienza si amplia in Sicilia, con il recupero di un terreno di{" "}
-              <strong>dodici ettari</strong> confiscato alla criminalità organizzata, per dare vita a
-              una realtà che produce vino biologico e crea nuove opportunità di lavoro per persone in
-              condizione di fragilità.
-            </p>
+            Tra le colline della provincia di Trapani, dove un tempo la
+            criminalità organizzata esercitava il proprio potere, oggi prende
+            forma un nuovo progetto di speranza e cambiamento. È qui che nasce
+            Vite Libere, un'iniziativa della cooperativa <strong>VinFree</strong> che
+            vuole restituire valore a <strong>dodici ettari di terreno confiscati
+            alla mafia</strong>, trasformandoli in un luogo di crescita, lavoro
+            e rinascita.
+          </p>
+
+          <p>
+            Crediamo che, così come una terra può tornare a dare frutti,
+            anche le persone possano trovare una nuova strada. Per questo
+            vogliamo offrire <strong>opportunità di formazione e lavoro</strong> a
+            chi affronta un percorso di reinserimento sociale, accompagnandolo
+            verso un futuro di dignità e autonomia.
+          </p>
+
+          <p>
+            Attraverso la coltivazione sostenibile della vite e la produzione
+            etica di vino, uniamo la tradizione del territorio siciliano al
+            valore della legalità e dell'inclusione. Ogni nostra bottiglia
+            vuole essere il simbolo di <strong>una terra riconquistata, di una
+            seconda possibilità e di un futuro costruito insieme.</strong>
+          </p>
           </div>
           <div
             className="home-story-image"

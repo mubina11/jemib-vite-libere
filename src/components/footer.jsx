@@ -10,22 +10,32 @@ export default function Footer() {
           <Link
             className="footer-logo"
             to="/"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            >
+            onClick={() =>
+              window.scrollTo({ top: 0, behavior: "smooth" })
+            }
+          >
             VITE LIBERE
-         </Link>
+          </Link>
+
           <p className="footer-slogan">
             La libertà si coltiva, la felicità si gusta.
           </p>
+
           <p>
             Vino biologico, legalità e inclusione sociale.
             Dalla Sicilia, coltiviamo un futuro diverso.
           </p>
+
+          <div className="footer-socials">
+            <span>Instagram</span>
+            <span>Facebook</span>
+          </div>
         </div>
 
         {/* Navigation links */}
         <div className="footer-navigation">
           <h3>Esplora</h3>
+
           <nav aria-label="Navigazione footer">
             <Link to="/catalogue">I nostri vini</Link>
             <Link to="/adopt">Adotta un filare</Link>
@@ -35,30 +45,39 @@ export default function Footer() {
           </nav>
         </div>
 
-        {/* Contact information and social media */}
+        {/* Contact information */}
         <div className="footer-contacts">
           <h3>Dove trovarci</h3>
-          <p>Trapani, Sicilia</p>
+
+          <p>Provincia di Trapani, Sicilia</p>
+          <p>info@vitelibere.example</p>
+          <p>+39 XXX XXX XXXX</p>
+
           <Link to="/contacts">Contattaci</Link>
 
-          <h3>Seguici</h3>
-          <div className="footer-socials">
-            <span>Instagram</span>
-            <span>Facebook</span>
-          </div>
+          <p className="footer-demo-note">
+            Recapiti dimostrativi
+          </p>
         </div>
 
       </div>
 
-      {/* Copyright */}
-      <div className="footer-copyright">
-        <p>© {new Date().getFullYear()} Vite Libere</p>
-      </div>
+      {/* Copyright and project credits */}
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} Vite Libere</span>
 
-      {/* Project promoter */}
-      <div className="footer-promoter">
-        <p>Un progetto promosso dalla cooperativa VinFree</p>
-        <p>Sito web realizzato dal team JENIALI</p>      </div>
+        <span className="footer-separator">·</span>
+
+        <span>
+          Un progetto promosso dalla cooperativa VinFree
+        </span>
+
+        <span className="footer-separator">·</span>
+
+        <span>
+          Sito web realizzato dal team JENIALI
+        </span>
+      </div>
     </footer>
   );
 }

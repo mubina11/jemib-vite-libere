@@ -61,22 +61,34 @@ export default function Layout() {
             <span className="brand-name">Vite Libere</span>
           </Link>
           <button
-            className="menu-toggle"
-            aria-expanded={open}
-            aria-controls="main-nav"
-            onClick={() => setOpen((o) => !o)}
-          >
-            {open ? "Chiudi" : "Menu"}
-          </button>
+              className="menu-toggle"
+              aria-expanded={open}
+              aria-controls="main-nav"
+              aria-label={open ? "Chiudi menu" : "Apri menu"}
+              onClick={() => setOpen((o) => !o)}
+            >
+              <span aria-hidden="true">
+                {open ? "×" : "☰"}
+              </span>
+            </button>
           <nav id="main-nav" className={open ? "nav open" : "nav"}>
             {links.map((l) => (
-              <NavLink key={l.to} to={l.to} end={l.to === "/"}>
+              <NavLink
+                key={l.to}
+                to={l.to}
+                end={l.to === "/"}
+                onClick={() => setOpen(false)}
+              >
                 {l.label}
               </NavLink>
             ))}
           </nav>
           <button className="cart-toggle" onClick={() => setCartOpen(true)} aria-label={`Open cart, ${cartCount} items`}>
-            <CartIcon size={22} /> <span>Cart</span><span className="cart-count" aria-live="polite">{cartCount}</span>
+            <CartIcon size={22} />
+              <span className="cart-label">Cart</span>
+              <span className="cart-count" aria-live="polite">
+                {cartCount}
+              </span>
           </button>
         </div>
       </header>
