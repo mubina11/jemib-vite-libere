@@ -192,11 +192,7 @@ a { color: var(--must); }
     flex-direction: column;
   }
 
-  .home-hero-image {
-    flex: 1;
-    min-height: 220px;
-  }
-
+  .home-hero-image { flex: 1; min-height: 220px; }
   .home-intro {
     flex-shrink: 0;
   }
@@ -418,7 +414,6 @@ a { color: var(--must); }
 }
 
 /* ---------- Footer ---------- */
-/* ---------- Footer ---------- */
 
 .site-footer {
     background: var(--must);
@@ -604,214 +599,238 @@ html {
 
 /* Disable smooth scrolling for users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  html { scroll-behavior: auto; }
+}
+
+  /* ---------- Wine product cards ---------- */
+  
+  .catalogue-page .card {
+      display: flex;
+      flex-direction: column;
   }
-}
-
-/* ---------- Wine product cards ---------- */
-.catalogue-page .card {
-  display: flex;
-  flex-direction: column;
-}
-
-.wine-description {
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-.wine-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0.75rem 0 1rem;
-}
-
-.wine-tags span {
-  background: var(--cream);
-  color: var(--must);
-  border: 1px solid var(--stone);
-  border-radius: 999px;
-  padding: 0.3rem 0.7rem;
-  font-size: 0.75rem;
-}
-
-.catalogue-page .card .price {
-  margin-top: auto;
-  padding-top: 1rem;
-  border-top: 1px solid var(--stone);
-  font-size: 1.4rem;
-}
-
-.catalogue-page .add-to-cart {
-  width: 100%;
-  font-size: 0.8rem;
-  padding: 0.7rem 0.5rem;
-  white-space: nowrap;
-}
-
-/* ---------- Organic wine indicator ---------- */
-.organic-dot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  background-color: #77966B;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.wine-title .organic-dot {
-  margin-left: 8px;
-  vertical-align: middle;
-}
-
-.organic-legend {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-/* ---------- Catalogue secondary filters ---------- */
-.subfilters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-/* ---------- Experiences page ---------- */
-
-.experiences-page h1 {
-  width: fit-content;
-  border-bottom: 2px solid var(--must);
-  padding-bottom: 1rem;
-}
-
-.experiences-intro {
-  line-height: 1.7;
-  margin-bottom: 2rem;
-}
-
-/* Experience cards */
-
-.experiences-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.experience-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--cream);
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.experience-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  background: var(--sage);
-}
-
-.experience-content {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 1rem;
-}
-
-.experience-content h2 {
-  font-size: 1.25rem;
-  margin-bottom: 0.5rem;
-}
-
-.experience-content p {
-  font-size: 0.85rem;
-  line-height: 1.6;
-  margin: 0 0 1rem;
-}
-
-.experience-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: auto;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--stone);
-}
-
-.experience-availability {
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
-.experience-price {
-  color: var(--must);
-  font-size: 0.95rem;
-  font-weight: 700;
-  flex-shrink: 0;
-  text-align: right;
-}
-
-.experiences-price-note {
-  font-size: 0.75rem;
-  color: var(--muted);
-  margin-top: 1rem;
-}
-
-/* Additional services */
-
-.experiences-services {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background: var(--sage);
-  border-radius: 12px;
-  padding: 1.5rem 1rem;
-  margin-top: 2.5rem;
-}
-
-.experience-service {
-  padding: 0.5rem 1rem;
-}
-
-.experience-service + .experience-service {
-  border-left: 1px solid var(--must);
-}
-
-.experience-service h3 {
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
-}
-
-.experience-service p {
-  font-size: 0.8rem;
-  margin: 0;
-}
-
-/* Responsive experiences page */
-
-@media (max-width: 900px) {
-  .experiences-grid,
+  
+  .wine-description {
+      font-size: 0.9rem;
+      line-height: 1.6;
+  }
+  
+  .wine-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.75rem 0 1rem;
+  }
+  
+  .wine-tags span {
+      background: var(--cream);
+      color: var(--must);
+      border: 1px solid var(--stone);
+      border-radius: 999px;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.75rem;
+  }
+  
+  .catalogue-page .card .price {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--stone);
+      font-size: 1.4rem;
+  }
+  
+  .catalogue-page .add-to-cart {
+      width: 100%;
+      font-size: 0.8rem;
+      padding: 0.7rem 0.5rem;
+      white-space: nowrap;
+  }
+  
+  .catalogue-quantity {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: 0.75rem;
+      border: 1px solid var(--stone);
+      border-radius: 4px;
+      overflow: hidden;
+  }
+  
+  .catalogue-quantity button {
+      width: 44px;
+      min-height: 42px;
+      border: 0;
+      background: var(--cream);
+      color: var(--must);
+      font: inherit;
+      font-size: 1.25rem;
+      cursor: pointer;
+  }
+  
+  .catalogue-quantity button:hover {
+      background: var(--stone);
+  }
+  
+  .catalogue-quantity span {
+      font-weight: 700;
+  }
+  /* ---------- Organic wine indicator ---------- */
+  
+  .organic-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background-color: #77966B;
+      border-radius: 50%;
+      flex-shrink: 0;
+  }
+  
+  .wine-title .organic-dot {
+      margin-left: 8px;
+      vertical-align: middle;
+  }
+  
+  .organic-legend {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+  }
+  /* ---------- Catalogue secondary filters ---------- */
+  
+  .subfilters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+  }
+  /* ---------- Experiences page ---------- */
+  
+  .experiences-page h1 {
+      width: fit-content;
+      border-bottom: 2px solid var(--must);
+      padding-bottom: 1rem;
+  }
+  
+  .experiences-intro {
+      line-height: 1.7;
+      margin-bottom: 2rem;
+  }
+  /* Experience cards */
+  
+  .experiences-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+  }
+  
+  .experience-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+      border-radius: 12px;
+      overflow: hidden;
+  }
+  
+  .experience-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: var(--sage);
+  }
+  
+  .experience-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 1rem;
+  }
+  
+  .experience-content h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+  }
+  
+  .experience-content p {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin: 0 0 1rem;
+  }
+  
+  .experience-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--stone);
+  }
+  
+  .experience-availability {
+      font-size: 0.75rem;
+      color: var(--muted);
+  }
+  
+  .experience-price {
+      color: var(--must);
+      font-size: 0.95rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      text-align: right;
+  }
+  
+  .experiences-price-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 1rem;
+  }
+  /* Additional services */
+  
   .experiences-services {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--sage);
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      margin-top: 2.5rem;
   }
-
-  .experiences-services {
-    row-gap: 1.5rem;
+  
+  .experience-service {
+      padding: 0.5rem 1rem;
   }
-
-  .experience-service:nth-child(odd) {
-    border-left: 0;
+  
+  .experience-service+.experience-service {
+      border-left: 1px solid var(--must);
   }
-}
-
-@media (max-width: 480px) {
+  
+  .experience-service h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+  }
+  
+  .experience-service p {
+      font-size: 0.8rem;
+      margin: 0;
+  }
+  /* Responsive experiences page */
+  
+  @media (max-width: 900px) {
+      .experiences-grid,
+      .experiences-services {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .experiences-services {
+          row-gap: 1.5rem;
+      }
+      .experience-service:nth-child(odd) {
+          border-left: 0;
+      }
+  }
+  
+  @media (max-width: 480px) {
+      .experiences-grid,
   .experiences-grid,
   .experiences-services {
     grid-template-columns: 1fr;
@@ -1161,3 +1180,144 @@ html {
         margin-bottom: 0.9rem;
     }
 }
+
+  /* Checkout */
+  
+  .cart-checkout {
+      display: block;
+      text-align: center;
+      margin-top: 1rem;
+  }
+  
+  .checkout {
+      max-width: 720px;
+  }
+  
+  .checkout-summary {
+      background: #fff;
+      border: 1px solid var(--stone);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+  }
+  
+  .checkout-summary h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+  }
+  
+  .checkout-summary ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+  }
+  
+  .checkout-summary li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.3rem 0;
+      border-top: 1px solid var(--stone);
+  }
+  
+  .checkout-summary li:first-child {
+      border-top: 0;
+  }
+  
+  .checkout-item-info {
+      display: grid;
+      gap: 0.15rem;
+  }
+  
+  .checkout-item-info span {
+      color: var(--muted);
+      font-size: 0.9rem;
+  }
+  
+  .checkout-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 2px solid var(--stone);
+      font-size: 1.15rem;
+  }
+  
+  .checkout-form fieldset {
+      display: grid;
+      gap: 1rem;
+      border: 1px solid var(--stone);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin: 0 0 1.5rem;
+  }
+  
+  .checkout-form legend {
+      font-weight: 800;
+      color: var(--must);
+      padding: 0 0.5rem;
+  }
+  
+  .checkout-form label {
+      display: grid;
+      gap: 0.3rem;
+      font-weight: 600;
+  }
+  
+  .checkout-form input {
+      font: inherit;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #c9bcb3;
+      border-radius: 4px;
+      background: #fff;
+      width: 100%;
+  }
+  
+  .checkout-note {
+      margin: 0;
+      padding: 0.6rem 0.8rem;
+      background: #fff6dd;
+      border: 1px solid #e8d8a0;
+      border-radius: 6px;
+      font-size: 0.9rem;
+  }
+  
+  .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+  }
+  
+  @media (max-width: 560px) {
+      .form-row {
+          grid-template-columns: 1fr;
+      }
+  }
+  
+  .birthdate {
+      display: grid;
+      gap: 0.3rem;
+      font-weight: 600;
+  }
+  
+  .birthdate-selects {
+      display: grid;
+      grid-template-columns: 0.8fr 1.4fr 1fr;
+      gap: 0.5rem;
+  }
+  
+  .birthdate select {
+      font: inherit;
+      font-weight: 400;
+      width: 100%;
+      padding: 0.6rem 0.5rem;
+      border: 1px solid #c9bcb3;
+      border-radius: 4px;
+      background: #fff;
+  }
+  
+  .birthdate-error {
+      font-weight: 400;
+      font-size: 0.9rem;
+  }
