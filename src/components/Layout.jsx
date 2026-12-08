@@ -35,12 +35,18 @@ export default function Layout() {
   const addToCart = (wine) => setCart((items) => {
     const existing = items.find((item) => item.wine_id === wine.wine_id);
     if (existing) return items.map((item) => item.wine_id === wine.wine_id
-      ? { ...item, quantity: item.quantity + 1 } : item);
-    return [...items, { wine_id: wine.wine_id, wine_name: wine.wine_name, quantity: 1 }];
+      ? { ...item, price: Number(wine.price), quantity: item.quantity + 1 } : item);
+    return [...items, {
+      wine_id: wine.wine_id,
+      wine_name: wine.wine_name,
+      price: Number(wine.price),
+      quantity: 1,
+    }];
   });
   const changeQuantity = (wineId, amount) => setCart((items) => items
     .map((item) => item.wine_id === wineId ? { ...item, quantity: item.quantity + amount } : item)
     .filter((item) => item.quantity > 0));
+  const clearCart = () => setCart([]);
 
   // Close the mobile menu and reset scroll on navigation.
   useEffect(() => {
@@ -99,13 +105,16 @@ export default function Layout() {
         }}>
           <aside className="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
             <div className="cart-panel-header">
-              <h2 id="cart-title">Your cart</h2>
+              <h2 id="cart-title">Carello</h2>
               <button className="cart-close" onClick={() => setCartOpen(false)} aria-label="Close cart">×</button>
             </div>
-            {cart.length === 0 ? <p className="muted cart-empty">Your cart is empty.</p> : <>
+            {cart.length === 0 ? <p className="muted cart-empty">Il tuo carrello è vuoto</p> : <>
               <ul className="cart-items">
                 {cart.map((item) => <li className="cart-item" key={item.wine_id}>
-                  <div className="cart-item-info"><strong>{item.wine_name}</strong><span>€12.50 each</span></div>
+                  <div className="cart-item-info">
+                    <strong>{item.wine_name}</strong>
+                    <span>{Number(item.price || 0).toLocaleString("it-IT", { style: "currency", currency: "EUR" })} ciascuna</span>
+                  </div>
                   <div className="cart-quantity" aria-label={`${item.wine_name} quantity`}>
                     <button onClick={() => changeQuantity(item.wine_id, -1)} aria-label={`Remove one ${item.wine_name}`}>−</button>
                     <span>{item.quantity}</span>
@@ -113,8 +122,13 @@ export default function Layout() {
                   </div>
                 </li>)}
               </ul>
-              <div className="cart-total"><span>Sample total</span><strong>€{(cartCount * 12.5).toFixed(2)}</strong></div>
-              <p className="cart-note">Sample prices for preview. Checkout is not set up yet.</p>
+              <div className="cart-total">
+                <span>Totale</span>
+                <strong>{cart.reduce((sum, item) => sum + (Number(item.price || 0) * item.quantity), 0).toLocaleString("it-IT", { style: "currency", currency: "EUR" })}</strong>
+              </div>
+              <Link className="btn cart-checkout" to="/checkout" onClick={() => setCartOpen(false)}>
+                Checkout
+              </Link>
             </>}
           </aside>
         </div>
@@ -128,7 +142,7 @@ export default function Layout() {
       )}
 
       <main>
-        <Outlet context={{ addToCart }} />
+        <Outlet context={{ addToCart, cart, changeQuantity, clearCart }} />
       </main>
 
       <Footer />
